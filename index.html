@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ChatterTech AI designs, codes, and deploys custom AI receptionists and assistants — your always-on digital employees.">
+  <meta name="keywords" content="AI receptionist, AI assistant, chatbot service, AI employee, virtual receptionist, custom AI agents">
+  <title>ChatterTech AI — Design & Deploy Your AI Employees</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-tokens.css">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--ct-font-body);
+      background: var(--ct-bg-primary);
+      color: var(--ct-text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% -10%, rgba(245, 158, 11, 0.08), transparent),
+        radial-gradient(ellipse 60% 40% at 90% 10%, rgba(56, 189, 248, 0.06), transparent),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: var(--ct-max-width);
+      margin: 0 auto;
+      padding: 0 var(--ct-space-6);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Navigation ── */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--ct-nav-height);
+      z-index: 100;
+      border-bottom: 1px solid var(--ct-border-subtle);
+      background: rgba(10, 14, 23, 0.82);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav-inner {
+      max-width: var(--ct-max-width);
+      margin: 0 auto;
+      padding: 0 var(--ct-space-6);
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: var(--ct-font-display);
+      font-weight: 800;
+      font-size: var(--ct-text-xl);
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: var(--ct-space-2);
+      text-decoration: none;
+      color: var(--ct-text-primary);
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--ct-radius-sm);
+      background: linear-gradient(135deg, var(--ct-amber-500), var(--ct-sky-400));
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--ct-space-8);
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--ct-font-display);
+      font-size: var(--ct-text-sm);
+      font-weight: 500;
+      color: var(--ct-text-secondary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--ct-text-primary); }
+
+    .nav-cta {
+      font-family: var(--ct-font-display);
+      font-size: var(--ct-text-sm);
+      font-weight: 600;
+      padding: var(--ct-space-2) var(--ct-space-4);
+      border-radius: var(--ct-radius-full);
+      background: var(--ct-amber-500);
+      color: var(--ct-ink-950);
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--ct-shadow-glow-amber);
+    }
+
+    /* ── Buttons ── */
+    .btn {
+      font-family: var(--ct-font-display);
+      font-weight: 600;
+      font-size: var(--ct-text-base);
+      padding: var(--ct-space-4) var(--ct-space-8);
+      border-radius: var(--ct-radius-full);
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--ct-space-2);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--ct-amber-500), #d97706);
+      color: var(--ct-ink-950);
+      box-shadow: var(--ct-shadow-glow-amber);
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ct-text-primary);
+      border: 1px solid var(--ct-border-subtle);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--ct-border-accent);
+      background: rgba(245, 158, 11, 0.06);
+    }
+
+    /* ── Hero ── */
+    .hero {
+      padding: calc(var(--ct-nav-height) + var(--ct-space-20)) 0 var(--ct-space-24);
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: var(--ct-space-12);
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--ct-space-2);
+      font-family: var(--ct-font-mono);
+      font-size: var(--ct-text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ct-amber-400);
+      border: 1px solid var(--ct-border-accent);
+      padding: var(--ct-space-2) var(--ct-space-4);
+      border-radius: var(--ct-radius-full);
+      margin-bottom: var(--ct-space-6);
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero-badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ct-emerald-400);
+      animation: pulse-dot 2s infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero h1 {
+      font-family: var(--ct-font-display);
+      font-size: clamp(2.5rem, 5vw, var(--ct-text-6xl));
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: var(--ct-space-6);
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--ct-amber-400);
+    }
+
+    .hero-lead {
+      font-size: var(--ct-text-xl);
+      color: var(--ct-text-secondary);
+      max-width: 540px;
+      margin-bottom: var(--ct-space-8);
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ct-space-4);
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: var(--ct-space-10);
+      margin-top: var(--ct-space-12);
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+
+    .hero-stat-value {
+      font-family: var(--ct-font-display);
+      font-size: var(--ct-text-3xl);
+      font-weight: 800;
+      color: var(--ct-amber-400);
+    }
+
+    .hero-stat-label {
+      font-family: var(--ct-font-mono);
+      font-size: var(--ct-text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ct-text-secondary);
+    }
+
+    /* Employee roster preview */
+    .roster-preview {
+      position: relative;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .roster-card {
+      background: var(--ct-bg-card);
+      border: 1px solid var(--ct-border-subtle);
+      border-radius: var(--ct-radius-xl);
+      padding: var(--ct-space-6);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--ct-shadow-card);
+    }
+
+    .roster-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--ct-space-6);
+      padding-bottom: var(--ct-space-4);
+      border-bottom: 1px solid var(--ct-border-subtle);
+    }
+
+    .roster-title {
+      font-family: var(--ct-font-display);
+      font-weight: 700;
+      font-size: var(--ct-text-sm);
+    }
+
+    .roster-status {
+      font-family: var(--ct-font-mono);
+      font-size: var(--ct-text-xs);
+      color: var(--ct-emerald-400);
+      display: flex;
+      align-items: center;
+      gap: var(--ct-space-2);
+    }
+
+    .roster-status::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ct-emerald-400);
+    }
+
+    .employee-row {
+      display: flex;
+      align-items: center;
+      gap: var(--ct-space-4);
+      padding: var(--ct-space-4);
+      border-radius: var(--ct-radius-md);
+      margin-bottom: var(--ct-space-3);
+      transition: background 0.2s;
+    }
+
+    .employee-row:hover { background: rgba(255, 255, 255, 0.03); }
+
+    .employee-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--ct-radius-md);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .employee-avatar.receptionist { background: linear-gradient(135deg, #f59e0b33, #f59e0b11); border: 1px solid var(--ct-border-accent); }
+    .employee-avatar.assistant { background: linear-gradient(135deg, #38bdf833, #38bdf811); border: 1px solid rgba(56, 189, 248, 0.35); }
+    .employee-avatar.sales { background: linear-gradient(135deg, #34d39933, #34d39911); border: 1px solid rgba(52, 211, 153, 0.35); }
+    .employee-avatar.custom { background: linear-gradient(135deg, #fb718533, #fb718511); border: 1px solid rgba(251, 113, 133, 0.35); }
+
+    .employee-info { flex: 1; min-width: 0; }
+
+    .employee-name {
+      font-family: var(--ct-font-display);
+      font-weight: 600;
+      font-size: var(--ct-text-sm);
+    }
+
+    .employee-role {
+      font-size: var(--ct-text-xs);
+      color: var(--ct-text-secondary);
+    }
+
+    .employee-badge {
+      font-family: var(--ct-font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--ct-space-1) var(--ct-space-2);
+      border-radius: var(--ct-radius-sm);
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--ct-emerald-400);
+    }
+
+    .chat-bubble {
+      margin-top: var(--ct-space-4);
+      padding: var(--ct-space-4);
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: var(--ct-radius-md) var(--ct-radius-md) var(--ct-radius-md) 4px;
+      font-size: var(--ct-text-sm);
+      color: var(--ct-slate-300);
+      animation: typeIn 0.5s 1.2s ease both;
+    }
+
+    @keyframes typeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Section shared ── */
+    .section {
+      padding: var(--ct-space-24) 0;
+    }
+
+    .section-label {
+      font-family: var(--ct-font-mono);
+      font-size: var(--ct-text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--ct-amber-400);
+      margin-bottom: var(--ct-space-4);
+    }
+
+    .section-title {
+      font-family: var(--ct-font-display);
+      font-size: clamp(2rem, 4vw, var(--ct-text-4xl));
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: var(--ct-space-4);
+    }
+
+    .section-desc {
+      font-size: var(--ct-text-lg);
+      color: var(--ct-text-secondary);
+      max-width: 640px;
+    }
+
+    .section-header {
+      margin-bottom: var(--ct-space-16);
+    }
+
+    .section-header.center {
+      text-align: center;
+    }
+
+    .section-header.center .section-desc {
+      margin: 0 auto;
+    }
+
+    /* ── Agent Types ── */
+    .agents-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--ct-space-6);
+    }
+
+    .agent-card {
+      background: var(--ct-bg-card);
+      border: 1px solid var(--ct-border-subtle);
+      border-radius: var(--ct-radius-lg);
+      padding: var(--ct-space-8) var(--ct-space-6);
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .agent-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--agent-accent, var(--ct-amber-500));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .agent-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--ct-border-accent);
+      box-shadow: var(--ct-shadow-card);
+    }
+
+    .agent-card:hover::before { opacity: 1; }
+
+    .agent-card.receptionist { --agent-accent: var(--ct-amber-500); }
+    .agent-card.assistant { --agent-accent: var(--ct-sky-400); }
+    .agent-card.sales { --agent-accent: var(--ct-emerald-400); }
+    .agent-card.custom { --agent-accent: var(--ct-rose-400); }
+
+    .agent-icon {
+      font-size: 2rem;
+      margin-bottom: var(--ct-space-4);
+    }
+
+    .agent-card h3 {
+      font-family: var(--ct-font-display);
+      font-size: var(--ct-text-xl);
+      font-weight: 700;
+      margin-bottom: var(--ct-space-3);
+    }
+
+    .agent-card p {
+      font-size: var(--ct-text-sm);
+      color: var(--ct-text-secondary);
+      margin-bottom: var(--ct-space-6);
+    }
+
+    .agent-capabilities {
+      list-style: none;
+      font-size: var(--ct-text-xs);
+      color: var(--ct-slate-300);
+    }
+
+    .agent-capabilities li {
+      padding: var(--ct-space-2) 0;
+      border-top: 1px solid var(--ct-border-subtle);
+      display: flex;
+      align-items: center;
+      gap: var(--ct-space-2);
+    }
+
+    .agent-capabilities li::before {
+      content: "→";
+      color: var(--ct-amber-400);
+      font-family: var(--ct-font-mono);
+    }
+
+    /* ── Platform ── */
+    .platform-section {
+      background: var(--ct-ink-800);
+      border-top: 1px solid var(--ct-border-subtle);
+      border-bottom: 1px solid var(--ct-border-subtle);
+    }
+
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--ct-space-8);
+    }
+
+    .platform-step {
+      position: relative;
+    }
+
+    .platform-step-num {
+      font-family: var(--ct-font-display);
+      font-size: var(--ct-text-5xl);
+      font-weight: 800;
+      color: rgba(245, 158, 11, 0.12);
+      line-height: 1;
+      margin-bottom: var(--ct-space-4);
+    }
+
+    .platform-step h3 {
+      font-family: var(--ct-font-display);
+      font-size: var(--ct-text-xl);
+      font-weight: 700;
+      margin-bottom: var(--ct-space-3);
+    }
+
+    .platform-step p {
+      font-size: var(--ct-text-sm);
+      color: var(--ct-text-secondary);
+    }
+
+    .platform-connector {
+      display: none;
+    }
+
+    /* ── Features ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--ct-space-6);
+    }
+
+    .feature-item {
+      padding: var(--ct-space-8);
+      border: 1px solid var(--ct-border-subtle);
+      border-radius: var(--ct-radius-lg);
+      background: rgba(18, 24, 43, 0.4);
+      transition: border-color 0.2s;
+    }
+
+    .feature-item:hover { border-color: var(--ct-border-accent); }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--ct-radius-md);
+      background: rgba(245, 158, 11, 0.1);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      margin-bottom: var(--ct-space-4);
+    }
+
+    .feature-item h3 {
+      font-family: var(--ct-font-display);
+      font-weight: 700;
+      font-size: var(--ct-text-lg);
+      margin-bottom: var(--ct-space-2);
+    }
+
+    .feature-item p {
+      font-size: var(--ct-text-sm);
+      color: var(--ct-text-secondary);
+    }
+
+    /* ── Pricing ── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--ct-space-6);
+      align-items: start;
+    }
+
+    .pricing-card {
+      background: var(--ct-bg-card);
+      border: 1px solid var(--ct-border-subtle);
+      border-radius: var(--ct-radius-xl);
+      padding: var(--ct-space-8);
+      position: relative;
+    }
+
+    .pricing-card.featured {
+      border-color: var(--ct-border-accent);
+      box-shadow: var(--ct-shadow-glow-amber);
+      transform: scale(1.03);
+    }
+
+    .pricing-tier {
+      font-family: var(--ct-font-mono);
+      font-size: var(--ct-text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ct-amber-400);
+      margin-bottom: var(--ct-space-2);
+    }
+
+    .pricing-name {
+      font-family: var(--ct-font-display);
+      font-size: var(--ct-text-2xl);
+      font-weight: 800;
+      margin-bottom: var(--ct-space-2);
+    }
+
+    .pricing-desc {
+      font-size: var(--ct-text-sm);
+      color: var(--ct-text-secondary);
+      margin-bottom: var(--ct-space-6);
+    }
+
+    .pricing-price {
+      font-family: var(--ct-font-display);
+      font-size: var(--ct-text-4xl);
+      font-weight: 800;
+      margin-bottom: var(--ct-space-1);
+    }
+
+    .pricing-price span {
+      font-size: var(--ct-text-base);
+      font-weight: 500;
+      color: var(--ct-text-secondary);
+    }
+
+    .pricing-employees {
+      font-family: var(--ct-font-mono);
+      font-size: var(--ct-text-xs);
+      color: var(--ct-emerald-400);
+      margin-bottom: var(--ct-space-6);
+    }
+
+    .pricing-features {
+      list-style: none;
+      margin-bottom: var(--ct-space-8);
+    }
+
+    .pricing-features li {
+      font-size: var(--ct-text-sm);
+      padding: var(--ct-space-3) 0;
+      border-bottom: 1px solid var(--ct-border-subtle);
+      color: var(--ct-slate-300);
+      display: flex;
+      gap: var(--ct-space-2);
+    }
+
+    .pricing-features li::before {
+      content: "✓";
+      color: var(--ct-emerald-400);
+      font-weight: 700;
+    }
+
+    .pricing-card .btn { width: 100%; justify-content: center; }
+
+    .featured-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--ct-font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--ct-amber-500);
+      color: var(--ct-ink-950);
+      padding: var(--ct-space-1) var(--ct-space-4);
+      border-radius: var(--ct-radius-full);
+      white-space: nowrap;
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      padding: var(--ct-space-24) 0;
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(56, 189, 248, 0.08));
+      border: 1px solid var(--ct-border-accent);
+      border-radius: var(--ct-radius-xl);
+      padding: var(--ct-space-16) var(--ct-space-12);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, var(--ct-amber-glow), transparent 60%);
+      pointer-events: none;
+    }
+
+    .cta-box h2 {
+      font-family: var(--ct-font-display);
+      font-size: clamp(2rem, 4vw, var(--ct-text-4xl));
+      font-weight: 800;
+      margin-bottom: var(--ct-space-4);
+      position: relative;
+    }
+
+    .cta-box p {
+      font-size: var(--ct-text-lg);
+      color: var(--ct-text-secondary);
+      max-width: 560px;
+      margin: 0 auto var(--ct-space-8);
+      position: relative;
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: var(--ct-space-4);
+      justify-content: center;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--ct-border-subtle);
+      padding: var(--ct-space-12) 0 var(--ct-space-8);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: var(--ct-space-10);
+      margin-bottom: var(--ct-space-10);
+    }
+
+    .footer-brand p {
+      font-size: var(--ct-text-sm);
+      color: var(--ct-text-secondary);
+      margin-top: var(--ct-space-4);
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-family: var(--ct-font-display);
+      font-size: var(--ct-text-sm);
+      font-weight: 700;
+      margin-bottom: var(--ct-space-4);
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col a {
+      display: block;
+      font-size: var(--ct-text-sm);
+      color: var(--ct-text-secondary);
+      text-decoration: none;
+      padding: var(--ct-space-1) 0;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover { color: var(--ct-text-primary); }
+
+    .footer-bottom {
+      padding-top: var(--ct-space-8);
+      border-top: 1px solid var(--ct-border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--ct-space-4);
+      font-size: var(--ct-text-xs);
+      color: var(--ct-text-secondary);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .roster-preview { max-width: 480px; margin: 0 auto; }
+      .agents-grid { grid-template-columns: repeat(2, 1fr); }
+      .platform-grid, .features-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .pricing-card.featured { transform: none; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .agents-grid { grid-template-columns: 1fr; }
+      .hero-stats { flex-direction: column; gap: var(--ct-space-4); }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav" data-component="Nav">
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-mark">◆</span>
+        ChatterTech
+      </a>
+      <ul class="nav-links">
+        <li><a href="#agents">AI Employees</a></li>
+        <li><a href="#platform">Platform</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">Hire an AI Employee</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">AI Workforce Platform</div>
+          <h1>Design, deploy &amp; manage your <em>AI employees</em></h1>
+          <p class="hero-lead">
+            ChatterTech AI builds custom receptionists, assistants, and coded agents —
+            then handles deployment, monitoring, and ongoing optimization for your business.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Start Building →</a>
+            <a href="#platform" class="btn btn-ghost">See How It Works</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="hero-stat-value">48hr</div>
+              <div class="hero-stat-label">First deploy</div>
+            </div>
+            <div>
+              <div class="hero-stat-value">24/7</div>
+              <div class="hero-stat-label">Always on duty</div>
+            </div>
+            <div>
+              <div class="hero-stat-value">∞</div>
+              <div class="hero-stat-label">Agent types</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="roster-preview" data-component="EmployeeRoster">
+          <div class="roster-card">
+            <div class="roster-header">
+              <span class="roster-title">Your AI Team</span>
+              <span class="roster-status">3 Active</span>
+            </div>
+
+            <div class="employee-row">
+              <div class="employee-avatar receptionist">👋</div>
+              <div class="employee-info">
+                <div class="employee-name">Maya — Receptionist</div>
+                <div class="employee-role">Greets visitors · Routes calls · Books appointments</div>
+              </div>
+              <span class="employee-badge">Live</span>
+            </div>
+
+            <div class="employee-row">
+              <div class="employee-avatar assistant">📋</div>
+              <div class="employee-info">
+                <div class="employee-name">Alex — Office Assistant</div>
+                <div class="employee-role">FAQ · Order status · Internal support</div>
+              </div>
+              <span class="employee-badge">Live</span>
+            </div>
+
+            <div class="employee-row">
+              <div class="employee-avatar sales">💼</div>
+              <div class="employee-info">
+                <div class="employee-name">Jordan — Sales Agent</div>
+                <div class="employee-role">Lead qualify · Demo booking · Follow-ups</div>
+              </div>
+              <span class="employee-badge">Live</span>
+            </div>
+
+            <div class="chat-bubble">
+              "Hi! I'm Maya, your virtual receptionist. How can I help you today?"
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Agent Types -->
+  <section class="section" id="agents">
+    <div class="container">
+      <div class="section-header center">
+        <div class="section-label">Agent Types</div>
+        <h2 class="section-title">Every role, custom-coded for your business</h2>
+        <p class="section-desc">
+          We don't sell generic chatbots. Each AI employee is designed around your workflows,
+          trained on your knowledge, and coded to handle the jobs you define.
+        </p>
+      </div>
+
+      <div class="agents-grid">
+        <article class="agent-card receptionist" data-component="AgentCard">
+          <div class="agent-icon">👋</div>
+          <h3>AI Receptionist</h3>
+          <p>Your front desk that never clocks out. Greets visitors, answers calls, and routes inquiries.</p>
+          <ul class="agent-capabilities">
+            <li>Website &amp; phone greeting</li>
+            <li>Appointment scheduling</li>
+            <li>Call routing &amp; voicemail</li>
+            <li>After-hours coverage</li>
+          </ul>
+        </article>
+
+        <article class="agent-card assistant" data-component="AgentCard">
+          <div class="agent-icon">📋</div>
+          <h3>AI Assistant</h3>
+          <p>Handles the repetitive work so your team focuses on what matters.</p>
+          <ul class="agent-capabilities">
+            <li>FAQ &amp; policy answers</li>
+            <li>Order &amp; status lookups</li>
+            <li>Internal helpdesk</li>
+            <li>Document retrieval</li>
+          </ul>
+        </article>
+
+        <article class="agent-card sales" data-component="AgentCard">
+          <div class="agent-icon">💼</div>
+          <h3>Sales Agent</h3>
+          <p>Qualifies leads, books demos, and nurtures prospects around the clock.</p>
+          <ul class="agent-capabilities">
+            <li>Lead capture &amp; scoring</li>
+            <li>Demo scheduling</li>
+            <li>CRM sync</li>
+            <li>Follow-up sequences</li>
+          </ul>
+        </article>
+
+        <article class="agent-card custom" data-component="AgentCard">
+          <div class="agent-icon">⚡</div>
+          <h3>Custom Agents</h3>
+          <p>Need something unique? We code bespoke agents for any workflow you can describe.</p>
+          <ul class="agent-capabilities">
+            <li>Industry-specific logic</li>
+            <li>API integrations</li>
+            <li>Multi-step workflows</li>
+            <li>Custom personality &amp; tone</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Platform -->
+  <section class="section platform-section" id="platform">
+    <div class="container">
+      <div class="section-header center">
+        <div class="section-label">The Platform</div>
+        <h2 class="section-title">From concept to deployed employee in days</h2>
+        <p class="section-desc">
+          ChatterTech manages the full lifecycle — design, custom coding, deployment,
+          and ongoing performance monitoring for every AI employee you hire.
+        </p>
+      </div>
+
+      <div class="platform-grid">
+        <div class="platform-step">
+          <div class="platform-step-num">01</div>
+          <h3>Design</h3>
+          <p>We map your workflows, define personality, and architect each agent's capabilities — receptionist, assistant, or fully custom.</p>
+        </div>
+        <div class="platform-step">
+          <div class="platform-step-num">02</div>
+          <h3>Code</h3>
+          <p>Our engineers build and train each AI employee on your business data, integrations, and brand voice. Not a template — custom logic.</p>
+        </div>
+        <div class="platform-step">
+          <div class="platform-step-num">03</div>
+          <h3>Deploy</h3>
+          <p>We install on your website, phone system, Slack, WhatsApp, or wherever your customers and team need them. Live in 48 hours.</p>
+        </div>
+        <div class="platform-step">
+          <div class="platform-step-num">04</div>
+          <h3>Manage</h3>
+          <p>Monitor conversations, track performance, and optimize continuously. Add new employees or upgrade capabilities anytime.</p>
+        </div>
+        <div class="platform-step">
+          <div class="platform-step-num">05</div>
+          <h3>Scale</h3>
+          <p>Start with one receptionist. Grow to a full AI department — each agent independently coded and managed through one dashboard.</p>
+        </div>
+        <div class="platform-step">
+          <div class="platform-step-num">06</div>
+          <h3>Integrate</h3>
+          <p>Connect to HubSpot, Salesforce, Calendly, your CRM, phone system, or any API. Your AI employees work inside your existing stack.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Capabilities</div>
+        <h2 class="section-title">Enterprise power, zero complexity</h2>
+        <p class="section-desc">Everything included to design, deploy, and run your AI workforce.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon">🎨</div>
+          <h3>Custom Design Studio</h3>
+          <p>Define personality, tone, appearance, and conversation flows tailored to your brand.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">💻</div>
+          <h3>Custom Agent Coding</h3>
+          <p>Every agent is built with purpose-specific logic — not a one-size-fits-all chatbot wrapper.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🚀</div>
+          <h3>Managed Deployment</h3>
+          <p>We handle installation across web, phone, messaging, and internal tools. You approve, we ship.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">📊</div>
+          <h3>Performance Dashboard</h3>
+          <p>Real-time analytics on conversations, satisfaction, lead capture, and agent uptime.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🔗</div>
+          <h3>Deep Integrations</h3>
+          <p>CRM, calendar, phone, Slack, WhatsApp, SMS — your AI employees connect everywhere.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🛡️</div>
+          <h3>Human Handoff</h3>
+          <p>Smart escalation to your team when conversations need a real person. Seamless, never jarring.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-header center">
+        <div class="section-label">Pricing</div>
+        <h2 class="section-title">Hire AI employees, not software seats</h2>
+        <p class="section-desc">Each plan includes design, coding, deployment, and ongoing management.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card" data-component="PricingCard">
+          <div class="pricing-tier">Starter Team</div>
+          <div class="pricing-name">1 AI Employee</div>
+          <p class="pricing-desc">Perfect for a virtual receptionist or support assistant.</p>
+          <div class="pricing-price">$297<span>/mo</span></div>
+          <div class="pricing-employees">+ $250 setup (design &amp; deploy)</div>
+          <ul class="pricing-features">
+            <li>1 custom-coded AI employee</li>
+            <li>1,000 conversations/month</li>
+            <li>Website + 1 channel</li>
+            <li>Basic analytics dashboard</li>
+            <li>48-hour deployment</li>
+            <li>Email support</li>
+          </ul>
+          <a href="mailto:josh@corporationoflight.com?subject=ChatterTech%20AI%20-%20Starter" class="btn btn-ghost">Get Started</a>
+        </div>
+
+        <div class="pricing-card featured" data-component="PricingCard">
+          <span class="featured-badge">Most Popular</span>
+          <div class="pricing-tier">Growing Team</div>
+          <div class="pricing-name">3 AI Employees</div>
+          <p class="pricing-desc">Receptionist + assistant + sales agent — a full front-office team.</p>
+          <div class="pricing-price">$497<span>/mo</span></div>
+          <div class="pricing-employees">+ $500 setup (design &amp; deploy)</div>
+          <ul class="pricing-features">
+            <li>3 custom-coded AI employees</li>
+            <li>5,000 conversations/month</li>
+            <li>All channels (web, phone, messaging)</li>
+            <li>Advanced analytics + CRM sync</li>
+            <li>Dedicated account manager</li>
+            <li>Monthly optimization</li>
+          </ul>
+          <a href="mailto:josh@corporationoflight.com?subject=ChatterTech%20AI%20-%20Professional" class="btn btn-primary">Build My Team →</a>
+        </div>
+
+        <div class="pricing-card" data-component="PricingCard">
+          <div class="pricing-tier">Enterprise</div>
+          <div class="pricing-name">Unlimited Agents</div>
+          <p class="pricing-desc">Full AI department with custom agents, API access, and white-label.</p>
+          <div class="pricing-price">$997<span>/mo</span></div>
+          <div class="pricing-employees">+ custom setup</div>
+          <ul class="pricing-features">
+            <li>Unlimited AI employees</li>
+            <li>Unlimited conversations</li>
+            <li>Custom agent development</li>
+            <li>Full API + white-label</li>
+            <li>24/7 priority support</li>
+            <li>Weekly strategy calls</li>
+          </ul>
+          <a href="mailto:josh@corporationoflight.com?subject=ChatterTech%20AI%20-%20Enterprise" class="btn btn-ghost">Book a Demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section cta-section" id="contact">
+    <div class="container">
+      <div class="cta-box" data-component="CTASection">
+        <h2>Ready to hire your first AI employee?</h2>
+        <p>Tell us about your business and we'll design, code, and deploy your custom AI receptionist or assistant within 48 hours.</p>
+        <div class="cta-actions">
+          <a href="mailto:josh@corporationoflight.com?subject=ChatterTech%20AI%20-%20Get%20Started" class="btn btn-primary">Schedule a Consultation →</a>
+          <a href="tel:+15557242883" class="btn btn-ghost">📞 (555) 724-2883</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <span class="logo-mark">◆</span>
+            ChatterTech
+          </a>
+          <p>Design, deploy, and manage custom AI receptionists, assistants, and agents for your business.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#agents">AI Employees</a></li>
+            <li><a href="#platform">Platform</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Agents</h4>
+          <ul>
+            <li><a href="#agents">AI Receptionist</a></li>
+            <li><a href="#agents">AI Assistant</a></li>
+            <li><a href="#agents">Sales Agent</a></li>
+            <li><a href="#agents">Custom Agents</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:josh@corporationoflight.com">josh@corporationoflight.com</a></li>
+            <li><a href="tel:+15557242883">(555) 724-2883</a></li>
+            <li><a href="https://chattertechai.com">chattertechai.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 ChatterTech AI — Corporation of Light. All Rights Reserved. PATENT PENDING.</span>
+        <span>Design tokens: design-tokens.css</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

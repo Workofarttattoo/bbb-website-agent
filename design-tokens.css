@@ -1,0 +1,80 @@
+/**
+ * ChatterTech AI Design Tokens
+ * Map these to Figma variables when using the Figma connector.
+ */
+:root {
+  /* Color — Primitives */
+  --ct-ink-950: #060912;
+  --ct-ink-900: #0a0e17;
+  --ct-ink-800: #12182b;
+  --ct-ink-700: #1a2238;
+  --ct-ink-600: #2a3555;
+  --ct-slate-400: #94a3b8;
+  --ct-slate-300: #cbd5e1;
+  --ct-slate-100: #f1f5f9;
+  --ct-white: #ffffff;
+
+  /* Color — Brand */
+  --ct-amber-500: #f59e0b;
+  --ct-amber-400: #fbbf24;
+  --ct-amber-glow: rgba(245, 158, 11, 0.35);
+  --ct-sky-400: #38bdf8;
+  --ct-sky-glow: rgba(56, 189, 248, 0.25);
+  --ct-emerald-400: #34d399;
+  --ct-rose-400: #fb7185;
+
+  /* Color — Semantic */
+  --ct-bg-primary: var(--ct-ink-900);
+  --ct-bg-elevated: var(--ct-ink-800);
+  --ct-bg-card: rgba(18, 24, 43, 0.72);
+  --ct-text-primary: var(--ct-slate-100);
+  --ct-text-secondary: var(--ct-slate-400);
+  --ct-text-accent: var(--ct-amber-400);
+  --ct-border-subtle: rgba(148, 163, 184, 0.12);
+  --ct-border-accent: rgba(245, 158, 11, 0.35);
+
+  /* Typography */
+  --ct-font-display: "Outfit", system-ui, sans-serif;
+  --ct-font-body: "Source Serif 4", Georgia, serif;
+  --ct-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --ct-text-xs: 0.75rem;
+  --ct-text-sm: 0.875rem;
+  --ct-text-base: 1rem;
+  --ct-text-lg: 1.125rem;
+  --ct-text-xl: 1.25rem;
+  --ct-text-2xl: 1.5rem;
+  --ct-text-3xl: 2rem;
+  --ct-text-4xl: 2.75rem;
+  --ct-text-5xl: 3.75rem;
+  --ct-text-6xl: 4.5rem;
+
+  /* Spacing */
+  --ct-space-1: 0.25rem;
+  --ct-space-2: 0.5rem;
+  --ct-space-3: 0.75rem;
+  --ct-space-4: 1rem;
+  --ct-space-6: 1.5rem;
+  --ct-space-8: 2rem;
+  --ct-space-10: 2.5rem;
+  --ct-space-12: 3rem;
+  --ct-space-16: 4rem;
+  --ct-space-20: 5rem;
+  --ct-space-24: 6rem;
+
+  /* Radius */
+  --ct-radius-sm: 8px;
+  --ct-radius-md: 12px;
+  --ct-radius-lg: 20px;
+  --ct-radius-xl: 28px;
+  --ct-radius-full: 9999px;
+
+  /* Shadows */
+  --ct-shadow-card: 0 24px 80px rgba(0, 0, 0, 0.45);
+  --ct-shadow-glow-amber: 0 0 60px var(--ct-amber-glow);
+  --ct-shadow-glow-sky: 0 0 40px var(--ct-sky-glow);
+
+  /* Layout */
+  --ct-max-width: 1200px;
+  --ct-nav-height: 72px;
+}
